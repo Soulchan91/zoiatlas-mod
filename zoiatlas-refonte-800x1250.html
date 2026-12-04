@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=800, initial-scale=1">
+<title>ZoiAtlas — Refonte 800x1250</title>
+<style>
+  :root{
+    --bg:#0b1026;
+    --bg2:#111a3a;
+    --panel:#141d42;
+    --panel2:#1a2550;
+    --line:#2c3a72;
+    --gold:#f5c542;
+    --gold-soft:rgba(245,197,66,.14);
+    --gold-line:rgba(245,197,66,.45);
+    --txt:#e8ecff;
+    --txt-dim:#9aa6d6;
+    --violet:#7b5cff;
+    --green:#3ddc97;
+    --red:#ff6b7a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:800px;height:1250px;overflow:hidden;background:var(--bg);color:var(--txt);
+    font-family:"Segoe UI",system-ui,sans-serif;font-size:14px}
+  #app{display:flex;flex-direction:column;height:1250px;
+    background:radial-gradient(1200px 600px at 50% -200px,#1c2a63 0%,var(--bg) 60%)}
+
+  /* ===== HEADER ===== */
+  header{flex:0 0 auto;padding:10px 16px 0;text-align:center;border-bottom:1px solid var(--line)}
+  .logo{font-size:24px;font-weight:800;letter-spacing:2px;color:var(--gold);
+    text-shadow:0 0 18px rgba(245,197,66,.4)}
+  .logo small{font-size:10px;display:block;color:var(--txt-dim);letter-spacing:4px;font-weight:400}
+
+  /* ===== TABS ===== */
+  nav{display:flex;gap:4px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;padding:7px 13px;border:1px solid var(--line);border-radius:20px 20px 0 0;
+    background:var(--panel);color:var(--txt-dim);font-size:12.5px;cursor:pointer;white-space:nowrap;
+    border-bottom:none;transition:.15s}
+  nav button:hover{color:var(--txt);border-color:var(--gold-line)}
+  nav button.active{background:var(--gold);color:#1a1a2e;font-weight:700;border-color:var(--gold)}
+
+  /* ===== TOOLBAR (sticky context bar) ===== */
+  #toolbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 16px;
+    background:var(--bg2);border-bottom:1px solid var(--line);font-size:12px;color:var(--txt-dim)}
+  #toolbar .chip{padding:3px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  #toolbar .chip.on{border-color:var(--gold-line);color:var(--gold)}
+  #toolbar .chip.cheat{background:var(--violet);color:#fff;border-color:var(--violet);font-weight:700}
+  #toolbar .spacer{flex:1}
+
+  /* ===== CONTENT ===== */
+  main{flex:1;overflow-y:auto;padding:14px 16px 24px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  main::-webkit-scrollbar{width:8px}
+  main::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+
+  .section{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  .section>h2{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:14px;
+    border-bottom:1px solid var(--line);background:var(--panel2)}
+  .section>h2 .ic{color:var(--gold)}
+  .pad{padding:12px 14px}
+
+  /* ===== ENCARTS JAUNES (accordéons hashtags / catégories) ===== */
+  .acc{border:1px solid var(--gold-line);border-radius:10px;margin-bottom:8px;background:var(--gold-soft);overflow:hidden}
+  .acc-head{display:flex;align-items:center;gap:8px;width:100%;padding:9px 12px;cursor:pointer;
+    background:linear-gradient(90deg,rgba(245,197,66,.28),rgba(245,197,66,.08));
+    border:none;color:var(--txt);font-size:13px;font-weight:700;text-align:left}
+  .acc-head:hover{background:linear-gradient(90deg,rgba(245,197,66,.42),rgba(245,197,66,.12))}
+  .acc-head .arrow{margin-left:auto;transition:.2s;color:var(--gold);font-size:11px}
+  .acc.open .acc-head .arrow{transform:rotate(90deg)}
+  .acc-head .count{font-size:11px;font-weight:400;color:var(--txt-dim);background:rgba(0,0,0,.25);
+    padding:2px 8px;border-radius:10px}
+  .acc-body{display:none;padding:10px 12px;background:rgba(6,10,28,.55)}
+  .acc.open .acc-body{display:block}
+
+  /* hashtags */
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{padding:4px 10px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);
+    font-size:12px;color:var(--txt);cursor:pointer;transition:.12s}
+  .tag:hover{border-color:var(--gold);color:var(--gold)}
+  .tag.sel{background:var(--gold);color:#1a1a2e;font-weight:700;border-color:var(--gold)}
+
+  /* ===== PROFIL (onglet Moi) ===== */
+  .profil{display:flex;gap:14px;align-items:flex-start}
+  .avatar{width:92px;height:92px;border-radius:50%;border:2px solid var(--gold);
+    background:radial-gradient(circle at 35% 30%,#4a5aa8,#1a2550);display:flex;align-items:center;
+    justify-content:center;font-size:34px;flex:0 0 auto}
+  .profil h3{font-size:18px;color:var(--gold)}
+  .profil .sub{color:var(--txt-dim);font-size:12px;margin:2px 0 8px}
+  .traits{display:flex;flex-wrap:wrap;gap:6px}
+  .trait{padding:3px 10px;border-radius:12px;background:rgba(123,92,255,.18);border:1px solid rgba(123,92,255,.5);font-size:11.5px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+  .stat b{display:block;font-size:17px;color:var(--gold)}
+  .stat span{font-size:10.5px;color:var(--txt-dim)}
+
+  /* horoscope */
+  .horoscope{display:flex;gap:12px;align-items:center}
+  .zodiac{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+    background:radial-gradient(circle,#2a3768,#101838);box-shadow:0 0 16px rgba(245,197,66,.25)}
+  .horoscope p{font-size:12.5px;color:var(--txt-dim);font-style:italic;line-height:1.5}
+
+  /* ===== MESSAGES ===== */
+  .conv-list{max-height:230px;overflow-y:auto}
+  .conv{display:flex;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;align-items:center}
+  .conv:hover,.conv.active{background:var(--panel2)}
+  .conv .av{width:36px;height:36px;border-radius:50%;background:#2a3768;display:flex;align-items:center;
+    justify-content:center;font-size:16px;flex:0 0 auto;border:1px solid var(--line)}
+  .conv .meta{flex:1;min-width:0}
+  .conv .name{font-weight:700;font-size:13px}
+  .conv .last{font-size:11.5px;color:var(--txt-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .conv .badge{background:var(--gold);color:#1a1a2e;font-size:10px;font-weight:700;border-radius:10px;padding:2px 7px}
+  .chat{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;padding:12px}
+  .bubble{max-width:70%;padding:8px 12px;border-radius:14px;font-size:12.5px;line-height:1.45}
+  .bubble.me{align-self:flex-end;background:rgba(245,197,66,.16);border:1px solid var(--gold-line);border-bottom-right-radius:3px}
+  .bubble.them{align-self:flex-start;background:rgba(123,92,255,.18);border:1px solid rgba(123,92,255,.5);border-bottom-left-radius:3px}
+  .bubble .who{display:block;font-size:10px;color:var(--txt-dim);margin-bottom:3px}
+
+  /* ===== FIL ===== */
+  .post{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .post .head{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+  .post .av{width:34px;height:34px;border-radius:50%;background:#2a3768;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:15px}
+  .post .name{font-weight:700;font-size:13px}
+  .post .time{font-size:11px;color:var(--txt-dim)}
+  .post .txt{font-size:13px;line-height:1.5;margin-bottom:8px}
+  .post .tags{margin-bottom:8px}
+  .post .foot{display:flex;gap:14px;font-size:11.5px;color:var(--txt-dim)}
+  .post .foot span{cursor:pointer}
+  .post .foot span:hover{color:var(--gold)}
+
+  /* ===== AGENDA ===== */
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
+  .day{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 2px;text-align:center;font-size:11px}
+  .day b{display:block;font-size:14px;color:var(--txt)}
+  .day.today{border-color:var(--gold);background:var(--gold-soft)}
+  .day.today b{color:var(--gold)}
+  .event{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  .event .ico{font-size:20px}
+  .event .what{flex:1}
+  .event .what b{font-size:13px}
+  .event .what div{font-size:11.5px;color:var(--txt-dim)}
+  .btn{padding:6px 12px;border-radius:16px;border:1px solid var(--gold-line);background:var(--gold-soft);
+    color:var(--gold);font-size:11.5px;font-weight:700;cursor:pointer}
+  .btn:hover{background:var(--gold);color:#1a1a2e}
+  .btn.ghost{border-color:var(--line);background:transparent;color:var(--txt-dim);font-weight:400}
+  .btn.danger{border-color:var(--red);color:var(--red);background:transparent}
+
+  /* ===== HISTOIRES ===== */
+  .story{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  .story .what{flex:1}
+  .story .what b{font-size:13px}
+  .story .what div{font-size:11.5px;color:var(--txt-dim)}
+  .rep{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .rep .stat b{font-size:15px}
+
+  /* ===== LYCÉE ===== */
+  .cliques{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .clique{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;cursor:pointer}
+  .clique:hover{border-color:var(--gold-line)}
+  .clique b{display:block;color:var(--gold);font-size:14px}
+  .clique span{font-size:10.5px;color:var(--txt-dim)}
+
+  /* ===== CRÉATEUR ===== */
+  .creator-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .xp{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:4px}
+  .xp .bar{height:7px;border-radius:4px;background:#0a0f26;margin-top:6px;overflow:hidden}
+  .xp .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#fff0b0)}
+
+  /* ===== RÉGLAGES ===== */
+  .set-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+  .set-row:last-child{border-bottom:none}
+  .set-row .lab{font-size:13px}
+  .set-row .lab div{font-size:11px;color:var(--txt-dim)}
+  .seg{display:flex;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .seg button{padding:5px 12px;background:transparent;border:none;color:var(--txt-dim);font-size:11.5px;cursor:pointer}
+  .seg button.on{background:var(--gold);color:#1a1a2e;font-weight:700}
+  select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px}
+
+  footer{flex:0 0 auto;padding:6px 16px;text-align:center;font-size:10.5px;color:var(--txt-dim);
+    border-top:1px solid var(--line);background:var(--bg2)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header>
+    <div class="logo">✦ ZoiAtlas <small>REFONTE ERGONOMIE — 800 × 1250</small></div>
+  </header>
+
+  <nav id="tabs">
+    <button data-tab="moi" class="active">🌙 Moi</button>
+    <button data-tab="createur">✍️ Créateur</button>
+    <button data-tab="messages">💬 Messages</button>
+    <button data-tab="fil">📰 Fil</button>
+    <button data-tab="agenda">📅 Agenda</button>
+    <button data-tab="histoires">📖 Histoires</button>
+    <button data-tab="lycee">🎓 Lycée & groupes</button>
+    <button data-tab="reglages">⚙️ Réglages</button>
+  </nav>
+
+  <div id="toolbar">
+    <span class="chip">Lundi 02h</span>
+    <span class="chip">35 contacts</span>
+    <span class="chip on">Drama</span>
+    <span class="chip on">Sorcier-e</span>
+    <span class="spacer"></span>
+    <span class="chip cheat">MODE TRICHE</span>
+  </div>
+
+  <main id="content">
+
+    <!-- ============ ONGLET MOI ============ -->
+    <section id="tab-moi">
+      <div class="section">
+        <h2><span class="ic">🌙</span> Mon Zoi</h2>
+        <div class="pad">
+          <div class="profil">
+            <div class="avatar">🧛</div>
+            <div>
+              <h3>Draco Malfoy</h3>
+              <div class="sub">Vierge · Ambition : Major de promo · Voix : posée</div>
+              <div class="traits">
+                <span class="trait">Bookworm</span><span class="trait">Fierce</span>
+                <span class="trait">Vain</span><span class="trait">Possessive</span><span class="trait">Possessive Mine</span>
+              </div>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>35</b><span>Contacts</span></div>
+            <div class="stat"><b>0</b><span>Secrets confiés</span></div>
+            <div class="stat"><b>0</b><span>Mensonges</span></div>
+            <div class="stat"><b>0</b><span>Grillé-e</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><span class="ic">☀️</span> Horoscope du jour</h2>
+        <div class="pad horoscope">
+          <div class="zodiac">♍</div>
+          <p>« Les astres te poussent à garder tes secrets près de toi. Une rencontre changera ta semaine — reste attentif aux signes. »</p>
+        </div>
+      </div>
+
+      <!-- ENCARTS JAUNES = ACCORDÉONS DU LORE -->
+      <div class="section">
+        <h2><span class="ic">🏷️</span> Goûts, ambition & voix <span style="margin-left:auto;font-size:10.5px;color:var(--txt-dim);font-weight:400">clique un encart jaune pour déplier les hashtags</span></h2>
+        <div class="pad">
+
+          <div class="acc open">
+            <button class="acc-head">💛 Aime <span class="count">12</span><span class="arrow">▶</span></button>
+            <div class="acc-body">
+              <div class="tags">
+                <span class="tag sel">#laBoxe</span><span class="tag">#laCourseÀPied</span><span class="tag">#lesLivres</span>
+                <span class="tag">#lesPotions</span><span class="tag">#leQuidditch</span><span class="tag">#leCafé</span>
+                <span class="tag">#lesChiens</span><span class="tag">#laPluie</span><span class="tag">#lesÉtoiles</span>
+                <span class="tag">#leStratégie</span><span class="tag">#leSilence</span><span class="tag">#laLune</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc">
+            <button class="acc-head">💛 N'aime pas <span class="count">8</span><span class="arrow">▶</span></button>
+            <div class="acc-body">
+              <div class="tags">
+                <span class="tag">#leBruitant</span><span class="tag">#lesMatins</span><span class="tag">#lesFauxAmis</span>
+                <span class="tag">#leMentir</span><span class="tag">#lesFilesDattente</span><span class="tag">#leFroid</span>
+                <span class="tag">#lesPlansRatés</span><span class="tag">#leRejet</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc">
+            <button class="acc-head">💛 Ce que le monde sait de moi <span class="count">6</span><span class="arrow">▶</span></button>
+            <div class="acc-body">
+              <div class="tags">
+                <span class="tag">#ScènesVuesParDesTémoins</span><span class="tag">#SoupçonsDÉtrangeté</span>
+                <span class="tag">#RumeursDeCouloir</span><span class="tag">#SecretsBienGardés</span>
+                <span class="tag">#RéputationPopulaire</span><span class="tag">#StatutSocial</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc">
+            <button class="acc-head">💛 Catégories de réponses (Lore) <span class="count">7</span><span class="arrow">▶</span></button>
+            <div class="acc-body">
+              <div class="tags">
+                <span class="tag">#RéponseNeutre</span><span class="tag">#RéponseSarcastique</span><span class="tag">#RéponseDramatique</span>
+                <span class="tag">#RéponseMagique</span><span class="tag">#RéponseTimide</span><span class="tag">#RéponseAgressive</span>
+                <span class="tag">#RéponseRomantique</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ONGLET CRÉATEUR (juste après Moi) ============ -->
+    <section id="tab-createur" class="hidden">
+      <div class="section">
+        <h2><span class="ic">✍️</span> Petite étoile — Créateur</h2>
+        <div class="pad">
+          <div class="profil">
+            <div class="avatar">⭐</div>
+            <div>
+              <h3>Petite étoile</h3>
+              <div class="sub">Prochain rang : Étoile montante à 50 abonnés ZoiAtlas</div>
+              <button class="btn" style="margin-top:6px">✏️ Publier dans le Fil</button>
+            </div>
+          </div>
+          <div class="creator-stats" style="margin-top:12px">
+            <div class="stat"><b>16</b><span>Abonnés ZoiAtlas</span></div>
+            <div class="stat"><b>9</b><span>Abonnés Bubbly</span></div>
+            <div class="stat"><b>11</b><span>Points célébrité</span></div>
+            <div class="stat"><b>2</b><span>Identifications</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h2><span class="ic">🏆</span> Succès</h2>
+        <div class="pad">
+          <div class="xp"><b style="font-size:13px">Premier post</b><div style="font-size:11px;color:var(--txt-dim)">Publie ton premier message</div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="xp"><b style="font-size:13px">Plume active</b><div style="font-size:11px;color:var(--txt-dim)">5 posts publiés</div><div class="bar"><i style="width:0%"></i></div></div>
+          <div class="xp"><b style="font-size:13px">Machine à posts</b><div style="font-size:11px;color:var(--txt-dim)">15 posts publiés</div><div class="bar"><i style="width:0%"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ONGLET MESSAGES ============ -->
+    <section id="tab-messages" class="hidden">
+      <div class="section">
+        <h2><span class="ic">💬</span> Conversations <span style="margin-left:auto;font-size:10.5px;color:var(--txt-dim);font-weight:400">À toi de répondre : 4</span></h2>
+        <div class="conv-list">
+          <div class="conv active"><div class="av">🌀</div><div class="meta"><div class="name">Hermione Granger</div><div class="last">« Tu as vu l'heure ? Il est 2h du matin, Draco… »</div></div><span class="badge">À toi</span></div>
+          <div class="conv"><div class="av">🌱</div><div class="meta"><div class="name">Neville Londubat</div><div class="last">« J'ai trouvé un truc bizarre près de la serre »</div></div><span class="badge">À toi</span></div>
+          <div class="conv"><div class="av">🔥</div><div class="meta"><div class="name">Ashley Hardin</div><div class="last">« L'œuf a encore bougé !! »</div></div></div>
+          <div class="conv"><div class="av">🎭</div><div class="meta"><div class="name">George Weasley</div><div class="last">« Petite blague vendredi, tu es avec moi ? »</div></div></div>
+          <div class="conv"><div class="av">🐍</div><div class="meta"><div class="name">Theodore Nott</div><div class="last">« On se voit avant le cours de potions ? »</div></div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><span class="ic">🌀</span> Hermione Granger — Compagnons de Lune</h2>
+        <div class="chat">
+          <div class="bubble them"><span class="who">Hermione · 01h47</span>Tu es encore réveillé ? J'ai trouvé un passage dans le grimoire qui parle des Compagnons de Lune.</div>
+          <div class="bubble me"><span class="who">Moi · 01h52</span>Évidemment que tu es encore debout à lire. Montre-moi ça demain.</div>
+          <div class="bubble them"><span class="who">Hermione · 01h54</span>Ce n'est pas un « ça », c'est un pacte. Et il est marqué à ton nom.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><span class="ic">🏷️</span> Catégories de réponses (Lore)</h2>
+        <div class="pad">
+          <div class="acc open">
+            <button class="acc-head">💛 Réponses possibles <span class="count">6</span><span class="arrow">▶</span></button>
+            <div class="acc-body">
+              <div class="tags">
+                <span class="tag sel">#RéponseNeutre</span><span class="tag">#RéponseSarcastique</span><span class="tag">#RéponseDramatique</span>
+                <span class="tag">#RéponseMagique</span><span class="tag">#RéponseTimide</span><span class="tag">#RéponseRomantique</span>
+              </div>
+            </div>
+          </div>
+          <div class="acc">
+            <button class="acc-head">💛 Parler du lien <span class="count">5</span><span class="arrow">▶</span></button>
+            <div class="acc-body">
+              <div class="tags">
+                <span class="tag">#LierNosDestins</span><span class="tag">#ResterPrudents</span><span class="tag">#ChercherLaLune</span>
+                <span class="tag">#AttendreUnSigne</span><span class="tag">#RompreLePacte</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ONGLET FIL ============ -->
+    <section id="tab-fil" class="hidden">
+      <div class="post">
+        <div class="head"><div class="av">🔥</div><div><div class="name">Ashley Hardin</div><div class="time">Il y a 12 min</div></div></div>
+        <div class="txt">Il a bougé. Je l'ai vu. IL A BOUGÉ !! Personne me croit mais l'œuf sous mon lit vient de faire un quart de tour tout seul.</div>
+        <div class="tags"><span class="tag">#IlABougé</span><span class="tag">#JeSuisPasFou</span></div>
+        <div class="foot"><span>💬 28 commentaires</span><span>❤️ 45</span><span>↗️ Partager</span></div>
+      </div>
+      <div class="post">
+        <div class="head"><div class="av">🎭</div><div><div class="name">George Weasley</div><div class="time">Il y a 40 min</div></div></div>
+        <div class="txt">Cho -> Dean : « Dean essaie tellement fort que ça fait de la peine » (devant 4 témoins)</div>
+        <div class="tags"><span class="tag">#CouloirDuLycée</span><span class="tag">#Populaire</span></div>
+        <div class="foot"><span>💬 22 commentaires</span><span>❤️ 61</span><span>↗️ Partager</span></div>
+      </div>
+      <div class="post">
+        <div class="head"><div class="av">🔥</div><div><div class="name">Ashley Hardin</div><div class="time">Il y a 1 h</div></div></div>
+        <div class="txt">J'ai caché un œuf de dragon sous mon lit dans le dortoir, il commence à fumer et à cracher des étincelles… des conseils ?</div>
+        <div class="tags"><span class="tag">#DragonEnCachette</span><span class="tag">#Urgence</span></div>
+        <div class="foot"><span>💬 34 commentaires</span><span>❤️ 88</span><span>↗️ Partager</span></div>
+      </div>
+
+      <div class="section">
+        <h2><span class="ic">🏷️</span> Explorer par hashtags</h2>
+        <div class="pad">
+          <div class="acc open">
+            <button class="acc-head">💛 Hashtags Drama <span class="count">8</span><span class="arrow">▶</span></button>
+            <div class="acc-body"><div class="tags">
+              <span class="tag">#CouloirDuLycée</span><span class="tag">#Populaire</span><span class="tag">#Drama</span>
+              <span class="tag">#Rumeur</span><span class="tag">#Trahison</span><span class="tag">#Exclusion</span>
+              <span class="tag">#GrandÉcart</span><span class="tag">#Confession</span>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head">💛 Hashtags Sorcier-e <span class="count">7</span><span class="arrow">▶</span></button>
+            <div class="acc-body"><div class="tags">
+              <span class="tag">#MagieNoire</span><span class="tag">#Grimoire</span><span class="tag">#PacteDeLune</span>
+              <span class="tag">#DragonEnCachette</span><span class="tag">#PotionRatée</span><span class="tag">#AppelDeLaLune</span>
+              <span class="tag">#SangDeFée</span>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ONGLET AGENDA ============ -->
+    <section id="tab-agenda" class="hidden">
+      <div class="section">
+        <h2><span class="ic">📅</span> Ma semaine</h2>
+        <div class="pad">
+          <div class="week">
+            <div class="day today"><span>Lun</span><b>02h</b></div>
+            <div class="day"><span>Mar</span><b>+1</b></div>
+            <div class="day"><span>Mer</span><b>+2</b></div>
+            <div class="day"><span>Jeu</span><b>+3</b></div>
+            <div class="day"><span>Ven</span><b>+4</b></div>
+            <div class="day"><span>Sam</span><b>+5</b></div>
+            <div class="day"><span>Dim</span><b>+6</b></div>
+          </div>
+          <div class="event"><span class="ico">🌙</span>
+            <div class="what"><b>Rendez-vous : Draco & Hermione</b><div>Aujourd'hui · 10h · chez moi</div></div>
+            <button class="btn">Y aller</button><button class="btn ghost">À pied</button><button class="btn danger">Annuler</button>
+          </div>
+          <div class="event"><span class="ico">🎉</span>
+            <div class="what"><b>Fête chez Draco</b><div>Demain · 18h · 1 participant</div></div>
+            <button class="btn">Y aller</button><button class="btn ghost">À pied</button><button class="btn danger">Annuler</button>
+          </div>
+          <p style="font-size:11.5px;color:var(--txt-dim);margin-top:8px">🚀 Téléportation automatique à l'heure du rendez-vous : <b style="color:var(--gold)">oui</b></p>
+        </div>
+      </div>
+      <div class="section">
+        <h2><span class="ic">➕</span> Organiser</h2>
+        <div class="pad" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn">🎉 Fête</button><button class="btn ghost">🎂 Anniversaire</button>
+          <button class="btn ghost">🚶 Sortie</button><button class="btn ghost">☕ Rendez-vous</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ONGLET HISTOIRES ============ -->
+    <section id="tab-histoires" class="hidden">
+      <div class="section">
+        <h2><span class="ic">📖</span> Lancer une histoire</h2>
+        <div class="pad">
+          <div class="story"><div class="what"><b>🌙 Le Pacte des Compagnons de Lune</b><div>Mystère · 4 chapitres · débloque : #AppelDeLaLune</div></div><button class="btn">Lancer</button></div>
+          <div class="story"><div class="what"><b>🥚 L'Œuf dans le Dortoir</b><div>Comédie · 2 chapitres · débloque : #DragonEnCachette</div></div><button class="btn">Lancer</button></div>
+          <div class="story"><div class="what"><b>⚔️ Le Défi des Cliques</b><div>Drama · 3 chapitres · débloque : #GrandÉcart</div></div><button class="btn">Lancer</button></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2><span class="ic">🎯</span> Missions en cours</h2>
+        <div class="pad">
+          <div class="event"><span class="ico">📌</span><div class="what"><b>Remets-le-là à sa place</b><div>Rendre l'œuf avant que le dortoir ne brûle</div></div><button class="btn">Détails</button><button class="btn danger">Abandonner</button></div>
+          <div class="event"><span class="ico">📌</span><div class="what"><b>Réconcilie-nous</b><div>Parler à Hermione avant la pleine lune</div></div><button class="btn">Détails</button><button class="btn danger">Abandonner</button></div>
+          <div style="margin-top:6px"><button class="btn">💛 Demander une mission « autre de moi »</button></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2><span class="ic">📊</span> Réputation</h2>
+        <div class="pad rep">
+          <div class="stat"><b>0</b><span>Populaire</span></div>
+          <div class="stat"><b>0</b><span>Tyran</span></div>
+          <div class="stat"><b>0</b><span>Intello</span></div>
+          <div class="stat"><b>0</b><span>Rebelle</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ONGLET LYCÉE & GROUPES ============ -->
+    <section id="tab-lycee" class="hidden">
+      <div class="section">
+        <h2><span class="ic">🎓</span> Ma clique</h2>
+        <div class="pad">
+          <p style="font-size:12.5px;color:var(--txt-dim);margin-bottom:10px">Tu n'es dans aucune des 4 grandes cliques. Entre dans le top 5 de ton identité pour être invité-e (cliques libres dans l'onglet Groupes).</p>
+          <div class="cliques">
+            <div class="clique"><b>👑 Populaire</b><span>Rang 2</span></div>
+            <div class="clique"><b>💪 Caïd</b><span>Rang 1</span></div>
+            <div class="clique"><b>📚 Intello</b><span>Rang 2</span></div>
+            <div class="clique"><b>🔥 Rebelle</b><span>Rang 0</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h2><span class="ic">⚡</span> Scènes en attente</h2>
+        <div class="pad">
+          <div class="event"><span class="ico">💫</span><div class="what"><b>Lavender</b><div>Tu commences à craquer. Tu laisses le sentiment grandir ou tu passes à autre chose ?</div></div><button class="btn">Laisser grandir</button><button class="btn ghost">Laisser filer</button></div>
+          <div class="event"><span class="ico">✉️</span><div class="what"><b>Invitation : Les Intellos</b><div>Tu fais partie du top 5. Tu rejoins la bande ?</div></div><button class="btn">Rejoindre</button><button class="btn ghost">Décliner</button></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2><span class="ic">🎯</span> Quêtes du jour (Rebelle)</h2>
+        <div class="pad">
+          <div class="event"><span class="ico">🗡️</span><div class="what"><b>Lancer un défi sur un-e Caïd</b><div>Réussite : +2 Rebelle</div></div><button class="btn danger">Suppr.</button></div>
+          <div class="event"><span class="ico">🗡️</span><div class="what"><b>Tenir tête à un caïd</b><div>Réussite : +1 Rebelle</div></div><button class="btn">Détails</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ONGLET RÉGLAGES ============ -->
+    <section id="tab-reglages" class="hidden">
+      <div class="section">
+        <h2><span class="ic">⚙️</span> Général</h2>
+        <div class="pad">
+          <div class="set-row">
+            <div class="lab">Thème<div>Apparence de ZoiAtlas</div></div>
+            <div class="seg"><button>Clair</button><button class="on">Sombre</button><button>Nuit dorée</button></div>
+          </div>
+          <div class="set-row">
+            <div class="lab">Taille du texte<div>100 % → 200 %</div></div>
+            <div class="seg"><button class="on">100</button><button>115</button><button>130</button><button>150</button><button>175</button><button>200</button></div>
+          </div>
+          <div class="set-row">
+            <div class="lab">Fenêtre<div>Recentrer la fenêtre du mod</div></div>
+            <button class="btn">Recentrer</button>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h2><span class="ic">💬</span> Messages & Fil</h2>
+        <div class="pad">
+          <div class="set-row">
+            <div class="lab">Les Zois t'écrivent d'elles-mêmes</div>
+            <div class="seg"><button>Off</button><button>Rarement</button><button class="on">Parfois</button><button>Souvent</button></div>
+          </div>
+          <div class="set-row">
+            <div class="lab">Quantité de posts automatiques</div>
+            <div class="seg"><button>10</button><button class="on">25</button><button>50</button><button>75</button><button>100</button></div>
+          </div>
+          <div class="set-row">
+            <div class="lab">Mon signe astrologique</div>
+            <select><option>♈ Bélier</option><option>♉ Taureau</option><option>♊ Gémeaux</option><option>♋ Cancer</option><option selected>♍ Vierge</option><option>♎ Balance</option><option>♏ Scorpion</option><option>♐ Sagittaire</option><option>♑ Capricorne</option><option>♒ Verseau</option><option>♓ Poissons</option></select>
+          </div>
+          <div class="set-row">
+            <div class="lab">Pensées au-dessus de ta Zoi<div>Afficher les pensées flottantes</div></div>
+            <div class="seg"><button class="on">On</button><button>Off</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="pad" style="text-align:center"><button class="btn" style="padding:9px 34px">OK</button></div>
+    </section>
+
+  </main>
+
+  <footer>✦ ZoiAtlas — Relations supprimé · Créateur déplacé après Moi · Encarts jaunes = accordéons du Lore · 800 × 1250 px</footer>
+</div>
+
+<script>
+  // Onglets
+  const tabs = document.querySelectorAll('#tabs button');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+    document.getElementById('tab-' + b.dataset.tab).classList.remove('hidden');
+    document.getElementById('content').scrollTop = 0;
+  }));
+
+  // Accordéons : cliquer un encart jaune déploie tous les hashtags / catégories
+  document.querySelectorAll('.acc-head').forEach(h => {
+    h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+  });
+
+  // Sélection des hashtags
+  document.querySelectorAll('.tag').forEach(t => {
+    t.addEventListener('click', () => t.classList.toggle('sel'));
+  });
+</script>
+</body>
+</html>
