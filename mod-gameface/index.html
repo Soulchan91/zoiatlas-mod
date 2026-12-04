@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="header">
+    <div id="logo">ZoiAtlas</div>
+    <div id="logo-sub">REFONTE ERGONOMIE 800x1250</div>
+  </header>
+
+  <nav id="tabs">
+    <button class="tab active" data-tab="moi">Moi</button>
+    <button class="tab" data-tab="messages">Messages</button>
+    <button class="tab" data-tab="fil">Fil</button>
+    <button class="tab" data-tab="histoires">Histoires</button>
+    <button class="tab" data-tab="lycee">Lycée &amp; groupes</button>
+    <button class="tab" data-tab="reglages">Réglages</button>
+  </nav>
+
+  <div id="toolbar">
+    <span class="chip">Lundi 02h</span>
+    <span class="chip">35 contacts</span>
+    <span class="chip on">Drama</span>
+    <span class="chip on">Sorcier-e</span>
+    <span class="spacer"></span>
+    <span class="chip cheat">MODE TRICHE</span>
+  </div>
+
+  <main id="content">
+
+    <section id="tab-moi" class="tab-page">
+      <div class="section">
+        <h2><img class="ic" src="icons/lune.png" alt="">Mon Zoi</h2>
+        <div class="pad">
+          <div class="profil">
+            <div class="avatar">DM</div>
+            <div class="profil-infos">
+              <h3>Draco Malfoy</h3>
+              <div class="sub">Vierge · Ambition : Major de promo · Voix : posée</div>
+              <div class="traits">
+                <span class="trait">Bookworm</span><span class="trait">Fierce</span>
+                <span class="trait">Vain</span><span class="trait">Possessive</span><span class="trait">Possessive Mine</span>
+              </div>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>35</b><span>Contacts</span></div>
+            <div class="stat"><b>0</b><span>Secrets confiés</span></div>
+            <div class="stat"><b>0</b><span>Mensonges</span></div>
+            <div class="stat"><b>0</b><span>Grillé-e</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><img class="ic" src="icons/soleil.png" alt="">Horoscope du jour</h2>
+        <div class="pad horoscope">
+          <div class="zodiac"><img src="icons/astro-vierge.png" alt="Vierge"></div>
+          <p>« Les astres te poussent à garder tes secrets près de toi. Une rencontre changera ta semaine — reste attentif aux signes. »</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><span class="ic">Goûts, ambition &amp; voix</span><span class="hint">clique un encart jaune pour déplier</span></h2>
+        <div class="pad">
+          <div class="acc open">
+            <button class="acc-head">Aime <span class="count">12</span><span class="arrow">&gt;</span></button>
+            <div class="acc-body">
+              <div class="tags">
+                <span class="tag sel">#laBoxe</span><span class="tag">#laCourseÀPied</span><span class="tag">#lesLivres</span>
+                <span class="tag">#lesPotions</span><span class="tag">#leQuidditch</span><span class="tag">#leCafé</span>
+              </div>
+            </div>
+          </div>
+          <div class="acc">
+            <button class="acc-head">N'aime pas <span class="count">8</span><span class="arrow">&gt;</span></button>
+            <div class="acc-body"><div class="tags">
+              <span class="tag">#leBruitant</span><span class="tag">#lesMatins</span><span class="tag">#lesFauxAmis</span>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head">Ce que le monde sait de moi <span class="count">6</span><span class="arrow">&gt;</span></button>
+            <div class="acc-body"><div class="tags">
+              <span class="tag">#ScènesVuesParDesTémoins</span><span class="tag">#SoupçonsDÉtrangeté</span>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head">Catégories de réponses (Lore) <span class="count">7</span><span class="arrow">&gt;</span></button>
+            <div class="acc-body"><div class="tags">
+              <span class="tag">#RéponseNeutre</span><span class="tag">#RéponseSarcastique</span><span class="tag">#RéponseDramatique</span>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><img class="ic" src="icons/calendrier.png" alt="">Ma semaine</h2>
+        <div class="pad">
+          <div class="week">
+            <div class="day today"><span>Lun</span><b>02h</b></div>
+            <div class="day"><span>Mar</span><b>+1</b></div>
+            <div class="day"><span>Mer</span><b>+2</b></div>
+            <div class="day"><span>Jeu</span><b>+3</b></div>
+            <div class="day"><span>Ven</span><b>+4</b></div>
+            <div class="day"><span>Sam</span><b>+5</b></div>
+            <div class="day"><span>Dim</span><b>+6</b></div>
+          </div>
+          <div class="event">
+            <div class="what"><b>Rendez-vous : Draco &amp; Hermione</b><div>Aujourd'hui · 10h · chez moi</div></div>
+            <div class="event-actions">
+              <button class="btn">Y aller</button><button class="btn ghost">À pied</button><button class="btn danger">Annuler</button>
+            </div>
+          </div>
+          <div class="event">
+            <div class="what"><b>Fête chez Draco</b><div>Demain · 18h · 1 participant</div></div>
+            <div class="event-actions">
+              <button class="btn">Y aller</button><button class="btn ghost">À pied</button><button class="btn danger">Annuler</button>
+            </div>
+          </div>
+          <p class="note">Téléportation automatique à l'heure du rendez-vous : <b class="gold">oui</b></p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><img class="ic" src="icons/plus.png" alt="">Organiser</h2>
+        <div class="pad"><div class="tags">
+          <button class="btn">Fête</button><button class="btn ghost">Anniversaire</button>
+          <button class="btn ghost">Sortie</button><button class="btn ghost">Rendez-vous</button>
+        </div></div>
+      </div>
+
+      <div class="section">
+        <h2><img class="ic" src="icons/plume.png" alt="">Créateur — Petite étoile</h2>
+        <div class="pad">
+          <div class="profil">
+            <div class="avatar">PE</div>
+            <div class="profil-infos">
+              <h3>Petite étoile</h3>
+              <div class="sub">Prochain rang : Étoile montante à 50 abonnés ZoiAtlas</div>
+              <div class="event-actions"><button class="btn">Publier dans le Fil</button></div>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>16</b><span>Abonnés ZoiAtlas</span></div>
+            <div class="stat"><b>9</b><span>Abonnés Bubbly</span></div>
+            <div class="stat"><b>11</b><span>Points célébrité</span></div>
+            <div class="stat"><b>2</b><span>Identifications</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><img class="ic" src="icons/trophee.png" alt="">Succès créateur</h2>
+        <div class="pad">
+          <div class="xp"><b>Premier post</b><div class="xp-sub">Publie ton premier message</div><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="xp"><b>Plume active</b><div class="xp-sub">5 posts publiés</div><div class="bar"><i style="width:0%"></i></div></div>
+          <div class="xp"><b>Machine à posts</b><div class="xp-sub">15 posts publiés</div><div class="bar"><i style="width:0%"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-messages" class="tab-page hidden">
+      <div class="section">
+        <h2><img class="ic" src="icons/bulle.png" alt="">Conversations<span class="hint">À toi de répondre : 4</span></h2>
+        <div class="conv-list">
+          <div class="conv active"><div class="av">HG</div><div class="meta"><div class="name">Hermione Granger</div><div class="last">« Tu as vu l'heure ? Il est 2h du matin, Draco… »</div></div><span class="badge">À toi</span></div>
+          <div class="conv"><div class="av">NL</div><div class="meta"><div class="name">Neville Londubat</div><div class="last">« J'ai trouvé un truc bizarre près de la serre »</div></div><span class="badge">À toi</span></div>
+          <div class="conv"><div class="av">AH</div><div class="meta"><div class="name">Ashley Hardin</div><div class="last">« L'œuf a encore bougé !! »</div></div></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2><img class="ic" src="icons/lune.png" alt="">Hermione Granger — Compagnons de Lune</h2>
+        <div class="chat">
+          <div class="bubble them"><span class="who">Hermione · 01h47</span>Tu es encore réveillé ? J'ai trouvé un passage qui parle des Compagnons de Lune.</div>
+          <div class="bubble me"><span class="who">Moi · 01h52</span>Montre-moi ça demain.</div>
+          <div class="bubble them"><span class="who">Hermione · 01h54</span>Ce n'est pas un « ça », c'est un pacte. Et il est marqué à ton nom.</div>
+        </div>
+      </div>
+      <div class="section">
+        <h2><img class="ic" src="icons/tag.png" alt="">Catégories de réponses (Lore)</h2>
+        <div class="pad">
+          <div class="acc open">
+            <button class="acc-head">Réponses possibles <span class="count">6</span><span class="arrow">&gt;</span></button>
+            <div class="acc-body"><div class="tags">
+              <span class="tag sel">#RéponseNeutre</span><span class="tag">#RéponseSarcastique</span><span class="tag">#RéponseDramatique</span>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head">Parler du lien <span class="count">5</span><span class="arrow">&gt;</span></button>
+            <div class="acc-body"><div class="tags">
+              <span class="tag">#LierNosDestins</span><span class="tag">#ResterPrudents</span><span class="tag">#RompreLePacte</span>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-fil" class="tab-page hidden">
+      <div class="post">
+        <div class="head"><div class="av">AH</div><div><div class="name">Ashley Hardin</div><div class="time">Il y a 12 min</div></div></div>
+        <div class="txt">Il a bougé. Je l'ai vu. IL A BOUGÉ !! Personne me croit mais l'œuf sous mon lit vient de faire un quart de tour tout seul.</div>
+        <div class="tags"><span class="tag">#IlABougé</span><span class="tag">#JeSuisPasFou</span></div>
+        <div class="foot"><span>28 commentaires</span><span>45 J'aime</span></div>
+      </div>
+      <div class="post">
+        <div class="head"><div class="av">GW</div><div><div class="name">George Weasley</div><div class="time">Il y a 40 min</div></div></div>
+        <div class="txt">Cho -&gt; Dean : « Dean essaie tellement fort que ça fait de la peine » (devant 4 témoins)</div>
+        <div class="tags"><span class="tag">#CouloirDuLycée</span><span class="tag">#Populaire</span></div>
+        <div class="foot"><span>22 commentaires</span><span>61 J'aime</span></div>
+      </div>
+      <div class="section">
+        <h2><img class="ic" src="icons/tag.png" alt="">Explorer par hashtags</h2>
+        <div class="pad">
+          <div class="acc open">
+            <button class="acc-head">Hashtags Drama <span class="count">8</span><span class="arrow">&gt;</span></button>
+            <div class="acc-body"><div class="tags">
+              <span class="tag">#CouloirDuLycée</span><span class="tag">#Populaire</span><span class="tag">#Drama</span>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head">Hashtags Sorcier-e <span class="count">7</span><span class="arrow">&gt;</span></button>
+            <div class="acc-body"><div class="tags">
+              <span class="tag">#Grimoire</span><span class="tag">#PacteDeLune</span><span class="tag">#AppelDeLaLune</span>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-histoires" class="tab-page hidden">
+      <div class="section">
+        <h2><img class="ic" src="icons/livre.png" alt="">Lancer une histoire</h2>
+        <div class="pad">
+          <div class="event"><div class="what"><b>Le Pacte des Compagnons de Lune</b><div>Mystère · 4 chapitres</div></div>
+            <div class="event-actions"><button class="btn">Lancer</button></div></div>
+          <div class="event"><div class="what"><b>L'Œuf dans le Dortoir</b><div>Comédie · 2 chapitres</div></div>
+            <div class="event-actions"><button class="btn">Lancer</button></div></div>
+          <div class="event"><div class="what"><b>Le Défi des Cliques</b><div>Drama · 3 chapitres</div></div>
+            <div class="event-actions"><button class="btn">Lancer</button></div></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2><img class="ic" src="icons/etoile.png" alt="">Réputation</h2>
+        <div class="pad">
+          <div class="stats">
+            <div class="stat"><b>0</b><span>Populaire</span></div>
+            <div class="stat"><b>0</b><span>Tyran</span></div>
+            <div class="stat"><b>0</b><span>Intello</span></div>
+            <div class="stat"><b>0</b><span>Rebelle</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-lycee" class="tab-page hidden">
+      <div class="section">
+        <h2><img class="ic" src="icons/toque.png" alt="">Ma clique</h2>
+        <div class="pad">
+          <p class="note">Tu n'es dans aucune des 4 grandes cliques. Entre dans le top 5 de ton identité pour être invité-e.</p>
+          <div class="stats">
+            <div class="clique"><b>Populaire</b><span>Rang 2</span></div>
+            <div class="clique"><b>Caïd</b><span>Rang 1</span></div>
+            <div class="clique"><b>Intello</b><span>Rang 2</span></div>
+            <div class="clique"><b>Rebelle</b><span>Rang 0</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h2><img class="ic" src="icons/bulle.png" alt="">Scènes en attente</h2>
+        <div class="pad">
+          <div class="event"><div class="what"><b>Lavender</b><div>Tu laisses le sentiment grandir ou tu passes à autre chose ?</div></div>
+            <div class="event-actions"><button class="btn">Laisser grandir</button><button class="btn ghost">Laisser filer</button></div></div>
+          <div class="event"><div class="what"><b>Invitation : Les Intellos</b><div>Tu fais partie du top 5. Tu rejoins la bande ?</div></div>
+            <div class="event-actions"><button class="btn">Rejoindre</button><button class="btn ghost">Décliner</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-reglages" class="tab-page hidden">
+      <div class="section">
+        <h2><img class="ic" src="icons/engrenage.png" alt="">Général</h2>
+        <div class="pad">
+          <div class="set-row">
+            <div class="lab">Thème<div>Apparence de ZoiAtlas</div></div>
+            <div class="seg" id="theme-seg">
+              <button data-theme="clair">Clair</button>
+              <button data-theme="sombre" class="on">Sombre</button>
+              <button data-theme="nuit-doree">Nuit dorée</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="lab">Taille du texte</div>
+            <div class="seg">
+              <button class="on">100</button><button>115</button><button>130</button><button>150</button>
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="lab">Fenêtre<div>Recentrer la fenêtre du mod</div></div>
+            <button class="btn">Recentrer</button>
+          </div>
+          <div class="set-row">
+            <div class="lab">Les Zois t'écrivent d'elles-mêmes</div>
+            <div class="seg"><button>Off</button><button>Rarement</button><button class="on">Parfois</button><button>Souvent</button></div>
+          </div>
+          <div class="set-row">
+            <div class="lab">Mon signe astrologique<div>chips = plus fiable qu'un menu déroulant natif</div></div>
+          </div>
+          <div class="pad"><div class="tags">
+            <span class="tag"><img class="ic" src="icons/astro-belier.png" alt="">Bélier</span><span class="tag"><img class="ic" src="icons/astro-taureau.png" alt="">Taureau</span><span class="tag"><img class="ic" src="icons/astro-gemeaux.png" alt="">Gémeaux</span>
+            <span class="tag"><img class="ic" src="icons/astro-cancer.png" alt="">Cancer</span><span class="tag sel"><img class="ic" src="icons/astro-vierge.png" alt="">Vierge</span><span class="tag"><img class="ic" src="icons/astro-balance.png" alt="">Balance</span>
+            <span class="tag"><img class="ic" src="icons/astro-scorpion.png" alt="">Scorpion</span><span class="tag"><img class="ic" src="icons/astro-sagittaire.png" alt="">Sagittaire</span><span class="tag"><img class="ic" src="icons/astro-capricorne.png" alt="">Capricorne</span>
+            <span class="tag"><img class="ic" src="icons/astro-verseau.png" alt="">Verseau</span><span class="tag"><img class="ic" src="icons/astro-poissons.png" alt="">Poissons</span>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>ZoiAtlas · Relations supprimé · Agenda &amp; Créateur dans Moi · 800 x 1250</footer>
+</div>
+
+<script src="theme.js"></script>
+<script src="window.js"></script>
+<script src="scrollbar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
