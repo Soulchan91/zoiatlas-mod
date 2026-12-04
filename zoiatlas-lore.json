@@ -1,0 +1,30 @@
+{
+  "zoi": {
+    "nom": "Draco Malfoy",
+    "signe": "Vierge",
+    "ambition": "Major de promo",
+    "voix": "posée",
+    "traits": ["Bookworm", "Fierce", "Vain", "Possessive", "Possessive Mine"]
+  },
+  "encarts_jaunes": {
+    "aime": ["#laBoxe", "#laCourseÀPied", "#lesLivres", "#lesPotions", "#leQuidditch", "#leCafé", "#lesChiens", "#laPluie", "#lesÉtoiles", "#leStratégie", "#leSilence", "#laLune"],
+    "naimePas": ["#leBruitant", "#lesMatins", "#lesFauxAmis", "#leMentir", "#lesFilesDattente", "#leFroid", "#lesPlansRatés", "#leRejet"],
+    "ceQueLeMondeSait": ["#ScènesVuesParDesTémoins", "#SoupçonsDÉtrangeté", "#RumeursDeCouloir", "#SecretsBienGardés", "#RéputationPopulaire", "#StatutSocial"],
+    "categoriesReponses": ["#RéponseNeutre", "#RéponseSarcastique", "#RéponseDramatique", "#RéponseMagique", "#RéponseTimide", "#RéponseAgressive", "#RéponseRomantique"]
+  },
+  "messages": {
+    "parlerDuLien": ["#LierNosDestins", "#ResterPrudents", "#ChercherLaLune", "#AttendreUnSigne", "#RompreLePacte"]
+  },
+  "fil": {
+    "hashtagsDrama": ["#CouloirDuLycée", "#Populaire", "#Drama", "#Rumeur", "#Trahison", "#Exclusion", "#GrandÉcart", "#Confession"],
+    "hashtagsSorcierE": ["#MagieNoire", "#Grimoire", "#PacteDeLune", "#DragonEnCachette", "#PotionRatée", "#AppelDeLaLune", "#SangDeFée"]
+  },
+  "agenda": {
+    "teleportationAuto": true,
+    "evenements": [
+      { "titre": "Rendez-vous : Draco & Hermione", "quand": "Aujourd'hui 10h", "lieu": "chez moi" },
+      { "titre": "Fête chez Draco", "quand": "Demain 18h", "lieu": "chez moi", "participants": 1 }
+    ]
+  },
+  "cliques": ["Populaire", "Caïd", "Intello", "Rebelle"]
+}
