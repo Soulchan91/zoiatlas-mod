@@ -1,95 +1,74 @@
 /* ZoiAtlas — theme.js
-   Palettes en dur (Gameface ne gère pas les variables CSS).
-   zoiatlasApplyTheme() bascule les couleurs clés sur les éléments racine.
-   Le thème "nuit-doree" correspond au visuel de référence.
+   Gameface gère les variables CSS (sauf @keyframes et raccourcis) :
+   le changement de theme se fait donc en réécrivant les variables --za-* sur :root.
+   Toutes les valeurs sont en dur ici, comme dans le template scaffold.
 */
 
 var ZOIATLAS_THEMES = {
   "sombre": {
-    "bg": "#0b1026", "bgTop": "#1c2a63", "panel": "#141d42", "panel2": "#1a2550",
-    "line": "#2c3a72", "gold": "#f5c542", "txt": "#e8ecff", "txtDim": "#9aa6d6",
-    "violet": "#7b5cff", "red": "#ff6b7a"
+    "--za-bg": "#0b1026",
+    "--za-bg-top": "#1c2a63",
+    "--za-panel": "#141d42",
+    "--za-panel2": "#1a2550",
+    "--za-line": "#2c3a72",
+    "--za-gold": "#f5c542",
+    "--za-gold-soft": "rgba(245, 197, 66, 0.14)",
+    "--za-gold-glow": "rgba(245, 197, 66, 0.35)",
+    "--za-txt": "#e8ecff",
+    "--za-dim": "#9aa6d6",
+    "--za-violet": "#7b5cff",
+    "--za-violet-soft": "rgba(123, 92, 255, 0.18)",
+    "--za-violet-line": "rgba(123, 92, 255, 0.5)",
+    "--za-red": "#ff6b7a",
+    "--za-ink": "#1a1a2e",
+    "--za-deep": "rgba(6, 10, 28, 0.55)",
+    "--za-black-soft": "rgba(0, 0, 0, 0.25)"
   },
   "nuit-doree": {
-    "bg": "#14100a", "bgTop": "#3a2c12", "panel": "#1f1810", "panel2": "#2a2114",
-    "line": "#5c4718", "gold": "#ffd86b", "txt": "#fff4dc", "txtDim": "#c9b58a",
-    "violet": "#b08cff", "red": "#ff8a94"
+    "--za-bg": "#14100a",
+    "--za-bg-top": "#3a2c12",
+    "--za-panel": "#1f1810",
+    "--za-panel2": "#2a2114",
+    "--za-line": "#5c4718",
+    "--za-gold": "#ffd86b",
+    "--za-gold-soft": "rgba(255, 216, 107, 0.14)",
+    "--za-gold-glow": "rgba(255, 216, 107, 0.35)",
+    "--za-txt": "#fff4dc",
+    "--za-dim": "#c9b58a",
+    "--za-violet": "#b08cff",
+    "--za-violet-soft": "rgba(176, 140, 255, 0.18)",
+    "--za-violet-line": "rgba(176, 140, 255, 0.5)",
+    "--za-red": "#ff8a94",
+    "--za-ink": "#1f1405",
+    "--za-deep": "rgba(20, 12, 4, 0.55)",
+    "--za-black-soft": "rgba(0, 0, 0, 0.3)"
   },
   "clair": {
-    "bg": "#f2f4fc", "bgTop": "#ffffff", "panel": "#ffffff", "panel2": "#e8ecfa",
-    "line": "#c3cbe8", "gold": "#b8860b", "txt": "#1a2038", "txtDim": "#5a6590",
-    "violet": "#6a4de0", "red": "#d94a5a"
+    "--za-bg": "#f2f4fc",
+    "--za-bg-top": "#ffffff",
+    "--za-panel": "#ffffff",
+    "--za-panel2": "#e8ecfa",
+    "--za-line": "#c3cbe8",
+    "--za-gold": "#b8860b",
+    "--za-gold-soft": "rgba(184, 134, 11, 0.12)",
+    "--za-gold-glow": "rgba(184, 134, 11, 0.3)",
+    "--za-txt": "#1a2038",
+    "--za-dim": "#5a6590",
+    "--za-violet": "#6a4de0",
+    "--za-violet-soft": "rgba(106, 77, 224, 0.12)",
+    "--za-violet-line": "rgba(106, 77, 224, 0.4)",
+    "--za-red": "#d94a5a",
+    "--za-ink": "#ffffff",
+    "--za-deep": "rgba(232, 236, 250, 0.7)",
+    "--za-black-soft": "rgba(26, 32, 56, 0.08)"
   }
 };
 
 function zoiatlasApplyTheme(name) {
   var t = ZOIATLAS_THEMES[name];
   if (!t) { return; }
-
-  function set(el, styles) {
-    if (!el) { return; }
-    for (var k in styles) { el.style.setProperty(k, styles[k]); }
-  }
-
-  set(document.body, { "background-color": t.bg, "color": t.txt });
-  set(document.getElementById("app"), { "background-color": t.bg, "background-image": "linear-gradient(180deg, " + t.bgTop + " 0%, " + t.bg + " 40%)" });
-  set(document.getElementById("header"), { "border-bottom-color": t.line });
-  set(document.getElementById("logo"), { "color": t.gold });
-  set(document.getElementById("logo-sub"), { "color": t.txtDim });
-  set(document.getElementById("toolbar"), { "background-color": t.bg, "border-bottom-color": t.line });
-  set(document.getElementById("content"), { "background-color": "transparent" });
-  set(document.querySelector("footer"), { "background-color": t.bg, "border-top-color": t.line, "color": t.txtDim });
-
-  var tabs = document.querySelectorAll(".tab");
-  for (var i = 0; i < tabs.length; i++) {
-    set(tabs[i], { "background-color": t.panel, "color": t.txtDim, "border-color": t.line });
-  }
-  var active = document.querySelector(".tab.active");
-  set(active, { "background-color": t.gold, "color": "#1a1a2e", "border-color": t.gold });
-
-  var chips = document.querySelectorAll(".chip");
-  for (var j = 0; j < chips.length; j++) {
-    set(chips[j], { "background-color": t.panel, "border-color": t.line, "color": t.txtDim });
-    if (chips[j].className.indexOf("on") !== -1) { set(chips[j], { "color": t.gold, "border-color": t.gold }); }
-    if (chips[j].className.indexOf("cheat") !== -1) { set(chips[j], { "background-color": t.violet, "color": "#ffffff", "border-color": t.violet }); }
-  }
-
-  var sections = document.querySelectorAll(".section, .section h2");
-  for (var s = 0; s < sections.length; s++) {
-    var isHead = sections[s].tagName === "H2";
-    set(sections[s], {
-      "background-color": isHead ? t.panel2 : t.panel,
-      "border-color": t.line
-    });
-  }
-
-  var golds = document.querySelectorAll(".gold, .stat b, .profil h3, .clique b");
-  for (var g = 0; g < golds.length; g++) { set(golds[g], { "color": t.gold }); }
-
-  var dims = document.querySelectorAll(".sub, .stat span, .note, .hint, .post .time, .post .foot");
-  for (var d = 0; d < dims.length; d++) { set(dims[d], { "color": t.txtDim }); }
-
-  var panels2 = document.querySelectorAll(".stat, .day, .event, .clique, .xp, .tag");
-  for (var p = 0; p < panels2.length; p++) {
-    set(panels2[p], { "background-color": t.panel2, "border-color": t.line });
-  }
-
-  var btns = document.querySelectorAll(".btn");
-  for (var b = 0; b < btns.length; b++) {
-    if (btns[b].className.indexOf("ghost") !== -1) {
-      set(btns[b], { "border-color": t.line, "color": t.txtDim, "background-color": "transparent" });
-    } else if (btns[b].className.indexOf("danger") !== -1) {
-      set(btns[b], { "border-color": t.red, "color": t.red, "background-color": "transparent" });
-    } else {
-      set(btns[b], { "border-color": t.gold, "color": t.gold });
-    }
-  }
-
-  var heads = document.querySelectorAll(".acc-head");
-  for (var h = 0; h < heads.length; h++) { set(heads[h], { "background-color": t.gold, "color": t.txt }); }
-
-  var selected = document.querySelectorAll(".tag.sel, .seg button.on, .badge");
-  for (var v = 0; v < selected.length; v++) {
-    set(selected[v], { "background-color": t.gold, "color": "#1a1a2e", "border-color": t.gold });
+  var root = document.documentElement;
+  for (var v in t) {
+    root.style.setProperty(v, t[v]);
   }
 }

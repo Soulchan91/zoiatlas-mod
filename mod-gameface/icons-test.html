@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { background:#0b1026; color:#e8ecff; font-family:"Segoe UI",Arial,sans-serif; padding:20px; width:760px; }
+  h1 { color:#f5c542; font-size:20px; }
+  p { color:#9aa6d6; font-size:13px; line-height:1.5; }
+  .grid { display:flex; flex-wrap:wrap; gap:8px; }
+  .cell { width:88px; height:88px; background:#141d42; border:1px solid #2c3a72; border-radius:10px;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .glyph { font-size:34px; color:#f5c542; }
+  .code { font-size:10px; color:#9aa6d6; margin-top:6px; font-family:Consolas,monospace; }
+  .ok { color:#3ddc97; font-size:11px; margin-top:2px; font-weight:700; }
+</style>
+</head>
+<body>
+<h1>Test des glyphes — ZoiAtlas</h1>
+<p>Un glyphe rendu en carre raye ou vide = MORT, on ne l'utilise pas.<br>
+Un glyphe rendu propre = SURVIVANT, utilisable pour fleches et puces.</p>
+<div class="grid">
+  <div class="cell"><span class="glyph">&#10022;</span><span class="code">U+2726</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9733;</span><span class="code">U+2605</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9670;</span><span class="code">U+25C6</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9679;</span><span class="code">U+25CF</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9656;</span><span class="code">U+25B8</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9654;</span><span class="code">U+25B6</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9830;</span><span class="code">U+2666</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#10003;</span><span class="code">U+2713</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9998;</span><span class="code">U+270E</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9878;</span><span class="code">U+2696</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9832;</span><span class="code">U+2668</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9829;</span><span class="code">U+2665</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9834;</span><span class="code">U+266A</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9788;</span><span class="code">U+2600</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9789;</span><span class="code">U+263D</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9889;</span><span class="code">U+26A1</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9993;</span><span class="code">U+2709</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9737;</span><span class="code">U+25C9</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9650;</span><span class="code">U+25B2</span><span class="ok">.</span></div>
+  <div class="cell"><span class="glyph">&#9642;</span><span class="code">U+25AA</span><span class="ok">.</span></div>
+</div>
+</body>
+</html>
