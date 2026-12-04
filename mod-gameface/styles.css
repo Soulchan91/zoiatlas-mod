@@ -568,6 +568,18 @@ html, body {
   flex: 0 0 auto;
 }
 
+
+/* ===== ICONES ASTRO ===== */
+.zodiac img {
+  width: 34px;
+  height: 34px;
+}
+.tag .ic {
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+}
+
 /* ===== FOOTER ===== */
 footer {
   flex: 0 0 auto;
